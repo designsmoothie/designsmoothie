@@ -54,7 +54,7 @@ const menuItems = [
   {
     label: "CONTACT",
     description: "Let’s Start",
-    href: "/contact",
+    href: "/project-inquiry",
     sectionId: "contact",
   },
 ];
@@ -119,7 +119,7 @@ export default function Header() {
   return;
 }
 
-    if (pathname.startsWith("/contact")) {
+    if (pathname.startsWith("/project-inquiry")) {
       setActiveMenu("CONTACT");
       return;
     }

@@ -314,3 +314,21 @@
  .sg-gallery #mg-index a{font-size:.91rem}
 }
 @media(max-width:400px){.work-group.paired .work-shots{grid-template-columns:1fr}}
+
+/* Web captures span the archive. Keep screen edges and logo boards intact. */
+.work-group.web-gallery{flex-basis:100%}
+.work-group:is(.web-gallery,.brand-gallery) .pic,.gallery .piece .pic.web-art{aspect-ratio:auto;max-height:none;background:transparent}
+.work-group:is(.web-gallery,.brand-gallery) .pic img,.gallery .piece .pic.web-art img{width:100%;height:auto;object-fit:contain;scale:none}
+/* Proportional widths keep the captions level even when a row mixes photos and logo sheets. */
+@media(min-width:721px){
+ .brand-gallery:is(.series,.duo) .work-shots{display:flex;flex-wrap:wrap}
+ .brand-gallery .tile{flex:var(--ratio,1) 1 0;min-width:24%}
+ .brand-gallery.series .tile.panorama{min-width:100%}
+}
+@media(min-width:1081px){
+ .brand-gallery.series .work-shots:has(>:last-child:nth-child(3n+1))>.tile:nth-last-child(-n+4){min-width:33%}
+}
+@media(min-width:721px) and (max-width:1080px){
+ .brand-gallery.series .tile{min-width:33%}
+ .brand-gallery.series .work-shots:not(:has(.panorama)):has(>:last-child:nth-child(odd))>.tile:first-child{min-width:100%}
+}

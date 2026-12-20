@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function FranchisePage() {
   const works = await getFranchiseWorks();
   return <div className="mx-auto max-w-[1600px] px-5 py-10 sm:px-8 md:px-12 lg:px-16">
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><h1 className="text-3xl font-semibold tracking-tight text-[var(--text-dark)] md:text-5xl">프랜차이즈 제작물</h1><Link href="/contact" className="rounded-full bg-[var(--green)] px-5 py-2 text-sm font-semibold text-[var(--text-dark)]">제작 문의 ↗</Link></div>
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><h1 className="text-3xl font-semibold tracking-tight text-[var(--text-dark)] md:text-5xl">프랜차이즈 제작물</h1><Link href="/project-inquiry?kind=print" className="rounded-full bg-[var(--green)] px-5 py-2 text-sm font-semibold text-[var(--text-dark)]">제작 문의 ↗</Link></div>
     <nav aria-label="제작물 분류" className="mb-10 flex flex-wrap gap-3">{franchiseGroups.map((group) => <a href={`#${group.id}`} key={group.id} className="rounded-full border border-[var(--line)] px-5 py-2 text-sm hover:bg-white">{group.title}</a>)}</nav>
     {franchiseGroups.map((group) => <section id={group.id} key={group.id} className="scroll-mt-28 border-t border-[var(--line)] py-8 md:py-12">
       <div className="mb-6 flex flex-wrap items-baseline gap-3"><h2 className="text-2xl font-semibold text-[var(--text-dark)]">{group.title}</h2><span className="text-xs tracking-widest text-[var(--muted)]">{group.english}</span></div>

@@ -86,7 +86,7 @@ export default function ContactSection({
       description:
         content?.kakao_description?.trim() ||
         "프로젝트의 목적과 필요한 작업, 현재 고민을 가장 편하게 전달할 수 있는 상담 채널입니다.",
-      href: "/contact",
+      href: "https://pf.kakao.com/_geqBn/chat",
     },
     {
       number: "02",
@@ -95,11 +95,11 @@ export default function ContactSection({
         "PROJECT INQUIRY",
       title:
         content?.inquiry_title?.trim() ||
-        "프로젝트 문의 남기기",
+        "프로젝트 문의",
       description:
         content?.inquiry_description?.trim() ||
         "브랜딩, 간판, 파사드, 인쇄물과 공간 그래픽 작업을 문의할 수 있습니다.",
-      href: "/contact",
+      href: "/project-inquiry",
     },
   ];
 
@@ -383,7 +383,7 @@ export default function ContactSection({
           className="border-y border-[var(--line)] py-10 md:py-14 lg:py-[4vw]"
         >
           <Link
-            href="/contact"
+            href="/project-inquiry"
             className="group grid gap-10 md:grid-cols-[1fr_auto] md:items-end"
           >
             <div>

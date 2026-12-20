@@ -32,7 +32,13 @@ function installJournalMedia() {
 }
 
 const nextConfig: NextConfig = {
-  // Exact journal URLs only. The inquiry form, CMS, existing project links and APIs stay in Next.js.
+  // Keep older links working after retiring the standalone inquiry form.
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/project-inquiry", permanent: true },
+    ];
+  },
+  // Exact journal URLs only. The CMS, existing project links and APIs stay in Next.js.
   async rewrites() {
     installJournalMedia();
     return {

@@ -229,10 +229,10 @@ export default function GuidePage() {
 
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
-                  href="/contact"
+                  href="/project-inquiry"
                   className="inline-flex items-center justify-center rounded-full bg-[var(--green)] px-8 py-4 text-sm font-semibold text-[var(--text-dark)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--green-hover)]"
                 >
-                  문의 페이지로 이동
+                  이메일 · 카카오톡 상담
                   <span className="ml-2">→</span>
                 </Link>
 

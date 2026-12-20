@@ -86,7 +86,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     { url: `${baseUrl}/franchise`, changeFrequency: "weekly", priority: 0.8 },
     ...franchiseCategories.map((category) => ({ url: `${baseUrl}/franchise/${category.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
-    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/guide`, changeFrequency: "monthly", priority: 0.6 },
   ];
 

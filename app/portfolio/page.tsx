@@ -191,7 +191,7 @@ export default async function PortfolioPage() {
             </div>
 
             <Link
-              href="/contact"
+              href="/project-inquiry"
               className="group border-b border-[var(--line)] pb-7"
             >
               <div className="flex items-end justify-between gap-6">
