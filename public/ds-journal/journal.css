@@ -112,6 +112,10 @@
 .sg-gallery section header a{font-size:.92rem;color:var(--muted);white-space:nowrap;padding-block:.5em}
 .sg-gallery nav a:hover,.sg-gallery section header a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.18em;text-underline-offset:.25em}
 .sg-gallery .sg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.7%}
+.sg-gallery .sg-interiors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,72px) 1.7%;margin-top:clamp(52px,6.2vw,118px)}
+.sg-gallery .sg-interiors section{margin:0;border-top:1px solid var(--line)}
+.sg-gallery .sg-interiors .sg-pair{grid-template-columns:minmax(0,1fr)}
+.sg-interiors figcaption b{white-space:nowrap}
 .sg-gallery .sg-pair a{cursor:zoom-in}
 .sg-gallery img{width:100%;height:auto;object-fit:contain}
 .sg-gallery figcaption{display:flex;align-items:baseline;gap:.85em;margin-top:.7rem;color:var(--muted);font-size:clamp(.91rem,1.12vw,1.24rem);line-height:1.45}
@@ -125,7 +129,7 @@
  .sg-gallery nav a{font-size:.9rem;gap:.35em}
 }
 @media(max-width:720px){
- .sg-gallery .sg-pair{grid-template-columns:minmax(0,1fr)}
+ .sg-gallery .sg-pair,.sg-gallery .sg-interiors{grid-template-columns:minmax(0,1fr)}
  .sg-gallery section header a{font-size:.84rem}
  .sg-gallery figcaption{margin-top:.5rem}
 }
@@ -281,7 +285,7 @@
 #project-pylon .work-shots{grid-template-columns:repeat(6,minmax(0,1fr))}
 .work-group.twins{flex-basis:30.3%}
 .work-group.twins .work-shots{column-gap:3.2%}
-#project-mulgeum .tile:nth-child(4n+3),#project-seoulg .tile:nth-child(4n+3),#project-jalbom .tile:nth-child(4n+3){margin-left:1.8%}
+#project-mulgeum .tile:nth-child(4n+3):not(.day-only),#project-seoulg .tile:nth-child(4n+3),#project-jalbom .tile:nth-child(4n+3){margin-left:1.8%}
 .case [id^="view-"]{scroll-margin-top:1.4rem}
 .case .main-frame:has(img[src*="/ht-01"]) .opener-image{max-width:min(700px,54vh)}
 .case .blade-series{grid-template-columns:repeat(4,minmax(0,1fr));gap:2%}
@@ -312,6 +316,23 @@
  .sg-gallery #mg-index a{font-size:.91rem}
 }
 @media(max-width:400px){.work-group.paired .work-shots{grid-template-columns:1fr}}
+
+/* Alternate signs use one fixed viewing position. Native radios also work without JS. */
+.sign-choices{position:relative;min-width:0;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.85rem}
+.case .sign-choices{max-width:min(100%,max(680px,105vh));margin:auto}
+.sign-choices input{position:absolute;top:0;left:0;width:1px;height:1px;clip-path:inset(50%);margin:0}
+.sign-choices label{display:flex;align-items:center;justify-content:center;gap:.55em;min-height:44px;font-size:1rem;cursor:pointer;color:var(--muted);border-bottom:1px solid var(--line)}
+.sign-choices label::before{content:"";width:.78em;height:.78em;border-radius:50%;background:#40865e}
+.sign-choices input[value="2"]+label::before{background:#df83a2}
+.sign-choices input[value="3"]+label::before{background:#417ec5}
+.sign-choices label:hover,.sign-choices input:checked+label{color:var(--ink)}
+.sign-choices input:checked+label{font-weight:690;border-color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.sign-choices input:focus-visible+label{outline:2px solid #728826;outline-offset:2px}
+.sign-choices>div{grid-column:1/-1}
+.sign-choices>div>*{display:none}
+.sign-choices input[value="1"]:checked~div>:nth-child(1),
+.sign-choices input[value="2"]:checked~div>:nth-child(2),
+.sign-choices input[value="3"]:checked~div>:nth-child(3){display:block}
 
 /* Web captures span the archive. Keep screen edges and logo boards intact. */
 .work-group.web-gallery{flex-basis:100%}
