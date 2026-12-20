@@ -1,3 +1,4 @@
+import journalRoutes from "../journal-routes.json";
 import type { MetadataRoute } from "next";
 import { franchiseCategories } from "@/lib/franchise/config";
 import { createClient } from "@/lib/supabase/server";
@@ -76,6 +77,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       })),
     ...projectPages,
+    ...Object.keys(journalRoutes)
+      .filter((route) => !["/", "/portfolio", "/franchise", "/formats/all", "/work/thief"].includes(route))
+      .map((route) => ({
+        url: baseUrl + route,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     { url: `${baseUrl}/franchise`, changeFrequency: "weekly", priority: 0.8 },
     ...franchiseCategories.map((category) => ({ url: `${baseUrl}/franchise/${category.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },

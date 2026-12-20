@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Journal images unpacked for the development server and production build
+/public/ds-journal/assets/
