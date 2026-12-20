@@ -62,7 +62,7 @@ details:not([open]) .ink.drawing::before{animation:none}
 #print-reader header{justify-content:space-between;gap:.7rem}
 .print-credit{display:flex;align-items:center;gap:1.5rem;line-height:1.3;font-size:1.125rem;font-weight:580}
 .print-credit .meta{box-shadow:inset 0 -.43em var(--accent);font-size:1rem;letter-spacing:.01em}
-.print-viewport{min-height:0;min-width:0;background:#e4e1d9;overflow:auto;overscroll-behavior:contain}
+.print-viewport{min-height:0;min-width:0;background:var(--paper);overflow:auto;overscroll-behavior:contain}
 .print-viewport:focus-visible{outline:1px solid var(--ink);outline-offset:-2px}
 #print-zoom{cursor:zoom-in;display:flex;width:100%;min-height:100%;padding:24px;align-items:center;justify-content:center}
 #print-zoom:focus-visible{outline-offset:-4px}
@@ -95,10 +95,10 @@ details:not([open]) .ink.drawing::before{animation:none}
 .catalog{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:6%;align-items:start}
 .catalog:not(.wide){max-width:min(1300px,96%);margin:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8.5%}
 .catalog.wide{grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);gap:4.25%}
-.catalog-photo{width:100%;display:block;cursor:zoom-in;position:relative;overflow:hidden;background:#e8e4db;aspect-ratio:3/4}
+.catalog-photo{width:100%;display:block;cursor:zoom-in;position:relative;overflow:hidden;background:var(--paper);aspect-ratio:3/4}
 .catalog:not(.wide) .catalog-view{width:min(100%,max(400px,50svh));justify-self:center}
 .catalog.wide .catalog-photo{aspect-ratio:3/2}
-.catalog-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#e8e4db;transition:filter .35s}
+.catalog-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:var(--paper);transition:filter .35s}
 .catalog-photo:hover img{filter:brightness(1.04)}
 .catalog-view figcaption{display:flex;gap:1.1rem;align-items:center;padding:.74rem 0;min-height:65px}
 .catalog-title{margin-right:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:.125rem 1em;font-size:clamp(1rem,1.16vw,1.28rem);line-height:1.35}
