@@ -1,15 +1,14 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import PageTransition from "@/components/PageTransition";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "디자인 의뢰 준비 가이드",
+export const metadata: Metadata = journalPageMeta({
+  path: "/guide",
+  title: "간판 디자인 외주와 브랜딩 의뢰 준비 가이드",
   description:
-    "브랜딩, 간판, 파사드, 인쇄물, 배너와 디자인 디렉션 의뢰 전 준비사항을 확인하세요.",
-  alternates: {
-    canonical: "/guide",
-  },
-};
+    "간판 디자인을 의뢰할 때 필요한 현장 사진, 간판 크기, 설치 일정부터 로고와 파사드, 인쇄물, 배너 작업에 필요한 자료까지 분야별로 확인하세요.",
+});
 
 const guideItems = [
   {

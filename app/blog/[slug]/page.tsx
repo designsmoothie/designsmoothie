@@ -1,3 +1,4 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import type {
   Metadata,
 } from "next";
@@ -72,52 +73,20 @@ export async function generateMetadata({
   const post =
     await getPost(slug);
 
-  if (!post) {
-    return {
-      title: "Blog",
-    };
-  }
+  if (!post) return { robots: { index: false } };
 
-  const title =
-    post.seo_title ??
-    post.title;
-
-  const description =
-    post.seo_description ??
-    post.excerpt ??
-    "";
-
-  return {
-    title,
-    description,
-
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      url: `/blog/${post.slug}`,
-
-      publishedTime:
-        post.published_at ??
-        undefined,
-
-      images:
-        post.thumbnail_url
-          ? [
-              {
-                url:
-                  post.thumbnail_url,
-                alt:
-                  post.title,
-              },
-            ]
-          : [],
-    },
-  };
+  return journalPageMeta({
+    path: `/blog/${encodeURIComponent(post.slug)}`,
+    title: post.seo_title?.trim() || post.title,
+    description:
+      post.seo_description?.trim() ||
+      post.excerpt?.trim() ||
+      `디자인스무디 블로그에서 ‘${post.title}’ 글을 소개합니다.`,
+    article: true,
+    publishedTime: post.published_at,
+    image: post.thumbnail_url,
+    imageAlt: post.title,
+  });
 }
 
 function formatDate(

@@ -1,3 +1,4 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,9 +8,15 @@ import WorkCard from "@/components/franchise/WorkCard";
 type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = findFranchiseCategory((await params).category);
-  if (!category) return {};
-  return { title: `${category.title} | 프랜차이즈 제작물 | 디자인스무디`, description: category.description, alternates: { canonical: `/franchise/${category.slug}` } };
+  if (!category) return { robots: { index: false } };
+
+  return journalPageMeta({
+    path: `/franchise/${encodeURIComponent(category.slug)}`,
+    title: `${category.title} 디자인 | 프랜차이즈 제작물`,
+    description: category.description,
+  });
 }
+
 export default async function CategoryPage({ params }: Props) {
   const category = findFranchiseCategory((await params).category);
   if (!category) notFound();

@@ -1,3 +1,4 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -50,49 +51,19 @@ export async function generateMetadata({
     };
   }
 
-  const metadataTitle =
-    project.seoTitle ||
-    `${project.title} | ${project.categoryTitle} 포트폴리오`;
-
-  const metadataDescription =
-    project.seoDescription ||
-    project.summary ||
-    `${project.title} 프로젝트를 소개합니다.`;
-
-  return {
-    title: metadataTitle,
-
+  return journalPageMeta({
+    path: `/portfolio/project/${encodeURIComponent(project.slug)}`,
+    title:
+      project.seoTitle?.trim() ||
+      `${project.title} | ${project.categoryTitle} 포트폴리오`,
     description:
-      metadataDescription,
-
-    alternates: {
-      canonical:
-        `/portfolio/project/${project.slug}`,
-    },
-
-    openGraph: {
-      title:
-        project.seoTitle ||
-        `${project.title} | 디자인스무디`,
-
-      description:
-        metadataDescription,
-
-      url:
-        `/portfolio/project/${project.slug}`,
-
-      type: "article",
-
-      images: project.thumbnail
-        ? [
-            {
-              url: project.thumbnail,
-              alt: `${project.title} ${project.subtitle}`,
-            },
-          ]
-        : [],
-    },
-  };
+      project.seoDescription?.trim() ||
+      project.summary?.trim() ||
+      `디자인스무디의 ${project.title} ${project.categoryTitle} 프로젝트를 소개합니다.`,
+    article: true,
+    image: project.thumbnail,
+    imageAlt: `${project.title} ${project.subtitle}`,
+  });
 }
 
 export default async function PortfolioProjectPage({

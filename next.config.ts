@@ -32,9 +32,16 @@ function installJournalMedia() {
 }
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{
+      source: "/admin/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }];
+  },
   // Keep older links working after retiring the standalone inquiry form.
   async redirects() {
     return [
+      { source: "/work/thief", destination: "/work/wolhwasu", permanent: true },
       { source: "/contact", destination: "/project-inquiry", permanent: true },
     ];
   },

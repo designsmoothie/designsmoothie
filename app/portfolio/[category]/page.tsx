@@ -1,3 +1,4 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -83,40 +84,17 @@ export async function generateMetadata({
       (item) => item.slug === category,
     );
 
-  if (!matchedCategory) {
-    return {
-      title: "포트폴리오",
-      description:
-        "디자인스무디의 브랜딩, 간판, 공간 디자인과 홈페이지 포트폴리오입니다.",
-    };
-  }
+  if (!matchedCategory) return { robots: { index: false } };
 
-  const currentCategory =
-    convertCategory(matchedCategory);
+  const currentCategory = convertCategory(matchedCategory);
 
   return {
-    title: `${currentCategory.title} 포트폴리오`,
-
-    description:
-      currentCategory.description,
-
-    keywords:
-      currentCategory.keywords,
-
-    alternates: {
-      canonical: `/portfolio/${currentCategory.slug}`,
-    },
-
-    openGraph: {
-      title: `${currentCategory.title} | 디자인스무디`,
-
-      description:
-        currentCategory.description,
-
-      url: `/portfolio/${currentCategory.slug}`,
-
-      type: "website",
-    },
+    ...journalPageMeta({
+      path: `/portfolio/${encodeURIComponent(currentCategory.slug)}`,
+      title: `${currentCategory.title} 포트폴리오`,
+      description: currentCategory.description,
+    }),
+    keywords: currentCategory.keywords,
   };
 }
 

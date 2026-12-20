@@ -1,8 +1,16 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import Link from "next/link";
 
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata = journalPageMeta({
+  path: "/blog",
+  title: "디자인 블로그 | 간판·브랜딩 작업 기록",
+  description:
+    "간판과 공간 그래픽, 브랜딩 프로젝트를 진행하며 디자인스무디가 기록한 작업 과정과 실무 이야기를 소개합니다.",
+});
 
 type BlogPost = {
   id: string;

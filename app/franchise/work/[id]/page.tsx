@@ -1,3 +1,4 @@
+import { journalPageMeta } from "@/lib/journal-page-meta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,8 +11,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const work = await getFranchiseWork((await params).id);
   if (!work) return { robots: { index: false } };
   const image = getFranchiseThumbnail(work);
-  return { title: `${work.title} | 디자인스무디`, description: work.description || `${findFranchiseCategory(work.category)?.title} 작업 사례`, alternates: { canonical: `/franchise/work/${work.id}` }, ...(image ? { openGraph: { images: [image.url] } } : {}) };
+  const category = findFranchiseCategory(work.category)?.title || "프랜차이즈 제작물";
+
+  return journalPageMeta({
+    path: `/franchise/work/${encodeURIComponent(work.id)}`,
+    title: work.title,
+    description:
+      work.description?.trim() || `‘${work.title}’ ${category} 디자인 작업 사례입니다.`,
+    image: image?.url,
+    imageAlt: image?.alt || work.title,
+  });
 }
+
 export default async function WorkPage({ params }: Props) {
   const work = await getFranchiseWork((await params).id);
   if (!work) notFound();

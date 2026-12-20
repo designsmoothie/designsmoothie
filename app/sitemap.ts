@@ -65,6 +65,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if ((works?.length ?? 0) < pageSize) break;
   }
 
+  // The blog lists both original posts and teasers linking out to Naver.
+  // Only the full, published articles have a detail URL to submit here.
+  let hasBlog = false;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data: posts, error } = await supabase.from("blog_posts")
+      .select("slug, source_type").eq("status", "published")
+      .order("id").range(offset, offset + pageSize - 1);
+    if (error) {
+      if (error.code === "42P01" || error.code === "PGRST205") break;
+      throw error;
+    }
+    for (const post of posts ?? []) {
+      hasBlog = true;
+      if (post.source_type !== "cms" || !post.slug) continue;
+      projectPages.push({ url: baseUrl + "/blog/" + encodeURIComponent(post.slug) });
+    }
+    if ((posts?.length ?? 0) < pageSize) break;
+  }
+  if (hasBlog) projectPages.push({ url: baseUrl + "/blog", changeFrequency: "weekly" });
+
   // Omit lastmod where no reliable content modification timestamp exists.
   const pages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
